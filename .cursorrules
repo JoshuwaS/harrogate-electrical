@@ -1,0 +1,111 @@
+# Harrogate Electrical — Project Rules for Cursor
+
+## Project overview
+We are building a new marketing website for Harrogate Electrical, a sole-trader domestic and commercial electrician based in Harrogate, North Yorkshire. The goal is to replace an existing GoDaddy site (harrogateelectrical.co.uk) with a faster, better-converting, SEO-optimised site.
+
+## Business details
+- Business name: Harrogate Electrical
+- Owner: Josh
+- Phone: 07837877744
+- Email: enquiries@harrogateelectrical.co.uk
+- Current site: harrogateelectrical.co.uk (hosted on GoDaddy — being replaced)
+- Accreditation: NAPIT registered (competent person scheme)
+- Services: Minor works, design & installation, fault finding, EICR reports/landlord certificates
+- Coverage areas: Harrogate, Knaresborough, Wetherby, Ripon, North Leeds, Spofforth, Kirk Hammerton, and surrounding villages in North Yorkshire
+
+## Primary goals
+1. Better SEO — outrank competitors for local electrician search terms
+2. Convert more clicks to calls or WhatsApp messages
+3. Easy self-service updates — Josh can add photos and blog posts himself via Sanity CMS
+4. Embed real Google Reviews from the Google Business Profile
+
+## Tech stack
+- Framework: Next.js (App Router)
+- CMS: Sanity (for blog posts and work gallery photos)
+- Hosting: Vercel (free tier)
+- Reviews: Google Places API (embedded Google Reviews)
+- Styling: Tailwind CSS
+- Language: TypeScript
+
+## Site structure
+The site has the following pages:
+
+### Core pages
+- `/` — Homepage
+- `/about` — About Josh, NAPIT accreditation, areas covered
+- `/contact` — Contact form, phone, WhatsApp button
+
+### Service pages (one per service for SEO)
+- `/services/minor-works`
+- `/services/installation`
+- `/services/fault-finding`
+- `/services/eicr-reports`
+
+### Content pages (managed via Sanity CMS)
+- `/gallery` — Photo gallery of completed work
+- `/blog` — Blog/tips index
+- `/blog/[slug]` — Individual blog post
+
+### Location landing pages (for local SEO)
+- `/electrician-harrogate`
+- `/electrician-knaresborough`
+- `/electrician-wetherby`
+- `/electrician-ripon`
+- `/electrician-north-leeds`
+- (additional villages can be added)
+
+## SEO strategy
+- Each service page targets specific search terms (e.g. "fault finding electrician Harrogate")
+- Each location page targets "[service] in [town]" keyword variations
+- LocalBusiness JSON-LD structured data on every page
+- Review schema from Google Places API
+- Meta titles and descriptions on every page using next/head or metadata API
+- Sitemap generated via next-sitemap
+- Fast Core Web Vitals (images via next/image, no unnecessary JS)
+
+## Conversion features
+- Sticky click-to-call bar visible on mobile at all times (07837877744)
+- WhatsApp button linking to wa.me/447837877744
+- "Get a free quote" CTA in the hero and footer of every page
+- Google Reviews strip on homepage (minimum 5 stars shown)
+- NAPIT badge displayed prominently in header or hero
+- Trust signals: "No job too small", local to Harrogate, fully certified
+
+## Sanity CMS usage
+- Sanity Studio is accessed at /studio (or deployed separately)
+- Content types: BlogPost, GalleryImage
+- BlogPost fields: title, slug, publishedAt, body (Portable Text), mainImage, excerpt
+- GalleryImage fields: title, image, projectType, location, uploadedAt
+- Josh should be able to log into Sanity from any browser and add/edit content without developer help
+
+## Google Reviews integration
+- Use Google Places API to fetch reviews for the "Harrogate Electrical" Google Business Profile
+- Cache reviews at build time or via ISR (revalidate every 24 hours)
+- Display as a horizontal scrolling strip on the homepage
+- Show star rating, reviewer name, review text, and date
+
+## Code conventions
+- Use Next.js App Router (not Pages Router)
+- TypeScript throughout
+- Tailwind CSS for all styling — no CSS modules or styled-components
+- Components go in /components directory
+- Sanity schema files go in /sanity/schemas
+- Use next/image for all images
+- Use next/font for fonts (Inter or similar clean sans-serif)
+- Environment variables: NEXT_PUBLIC_GOOGLE_PLACES_API_KEY, SANITY_PROJECT_ID, SANITY_DATASET, SANITY_API_TOKEN
+- Mobile-first responsive design
+- Accessibility: semantic HTML, aria labels on interactive elements, sufficient colour contrast
+
+## Design direction
+- Clean, professional, trustworthy — not flashy
+- Primary colour: a strong blue (suggests reliability and electrical trade)
+- Accent: amber/yellow (electrical/spark association)
+- Plenty of white space
+- Large clear phone number always visible
+- Real photos of work where possible (Josh has photos to upload)
+- Avoid stock photo clichés
+
+## Deployment
+- Deploy to Vercel connected to a GitHub repository
+- Domain: harrogateelectrical.co.uk (currently on GoDaddy — DNS to be pointed to Vercel once ready)
+- Environment variables set in Vercel dashboard
