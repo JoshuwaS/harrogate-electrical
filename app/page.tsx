@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "Electrician in Harrogate | Harrogate Electrical | NAPIT Registered",
@@ -60,13 +62,64 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const GoogleGIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      fill="#4285F4"
+      d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+    />
+    <path
+      fill="#34A853"
+      d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"
+    />
+    <path
+      fill="#FBBC05"
+      d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"
+    />
+    <path
+      fill="#EA4335"
+      d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+    />
+  </svg>
+);
+
+const StarIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 20 20" fill="#FBBC05" aria-hidden="true">
+    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+  </svg>
+);
+
+const reviews = [
+  {
+    name: "Andrew O.",
+    initials: "AO",
+    avatarBg: "#4285F4",
+    text: "Josh was excellent throughout. He helped advise and spec the work, then delivered exactly to plan. He went the extra mile to make sure everything was completed on time. Highly recommend.",
+    stars: 5,
+  },
+  {
+    name: "Margaret F.",
+    initials: "MF",
+    avatarBg: "#34A853",
+    text: "We can thoroughly recommend Harrogate Electrical. We asked Josh to fit several heavy light fittings at our house. He carried out this work with professionalism and his attention to detail is second to none. He completed all the work to a really high standard and made sure all the work was completed even though it meant he stayed late. We are really grateful to him and will definitely use him for all electrical work in the future.",
+    stars: 5,
+  },
+  {
+    name: "Richard J.",
+    initials: "RJ",
+    avatarBg: "#EA4335",
+    text: "Came out on an emergency basis to fix some faulty wiring. Ended up installing some new lights for us. From the outset Josh was professional in his approach, very thorough with his work and also reasonable with the cost. Id recommend him to anyone and we'll definitely using him again for further work.",
+    stars: 5,
+  },
+];
+
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
 
       {/* ── Sticky mobile call bar ── */}
       <div
-        className="fixed bottom-0 left-0 right-0 z-50 md:hidden flex"
+        className="print:hidden fixed bottom-0 left-0 right-0 z-50 md:hidden flex"
         style={{ backgroundColor: "#7E8893" }}
       >
         <a
@@ -89,37 +142,7 @@ export default function HomePage() {
       </div>
 
       {/* ── Header ── */}
-      <header style={{ backgroundColor: "#7E8893" }}>
-        <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-          <a href="/" className="inline-block shrink-0">
-            <Image
-              src="/header.png"
-              alt="Harrogate Electrical"
-              width={1101}
-              height={466}
-              priority
-              unoptimized
-              className="h-16 sm:h-20 md:h-24 w-auto"
-            />
-          </a>
-          <a
-            href="tel:07837877744"
-            className="hidden md:flex items-center gap-2 font-bold px-5 py-2.5 rounded-lg text-lg text-gray-900 hover:opacity-90 transition-opacity"
-            style={{ backgroundColor: "#75F8FE" }}
-          >
-            <PhoneIcon className="w-5 h-5" />
-            07837 877744
-          </a>
-          <a
-            href="tel:07837877744"
-            className="md:hidden flex items-center gap-2 font-bold px-4 py-2 rounded-lg text-sm text-gray-900"
-            style={{ backgroundColor: "#75F8FE" }}
-          >
-            <PhoneIcon className="w-4 h-4" />
-            Call
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* ── Hero ── */}
       <section
@@ -191,6 +214,15 @@ export default function HomePage() {
                 <div className="text-3xl mb-4">{service.icon}</div>
                 <h3 className="font-bold text-lg text-gray-900 mb-2">{service.title}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{service.description}</p>
+                {service.title === "EICR Reports" && (
+                  <Link
+                    href="/eicr-quote"
+                    className="mt-4 inline-flex items-center text-sm font-semibold hover:opacity-80"
+                    style={{ color: "#2e3338" }}
+                  >
+                    Get an instant EICR quote →
+                  </Link>
+                )}
               </div>
             ))}
           </div>
@@ -206,28 +238,90 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Reviews (placeholder — swap for Google Places API) ── */}
+      {/* ── Reviews ── */}
       <section className="py-20 px-4 bg-white">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="flex text-amber-400 text-xl">★★★★★</div>
-            <span className="font-bold text-gray-900 text-lg">5.0 on Google</span>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-12">
-            What customers say
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { name: "Andrew O.", text: "Josh was excellent throughout. He helped advise and spec the work, then delivered exactly to plan. He went the extra mile to make sure everything was completed on time. Highly recommend.", stars: 5 },
-              { name: "Margaret F.", text: "We can thoroughly recommend Harrogate Electrical. We asked Josh to fit several heavy light fittings at our house. He carried out this work with professionalism and his attention to detail is second to none. He completed all the work to a really high standard and made sure all the work was completed even though it meant he stayed late. We are really grateful to him and will definitely use him for all electrical work in the future.", stars: 5 },
-              { name: "Richard J..", text: "Came out on an emergency basis to fix some faulty wiring. Ended up installing some new lights for us. From the outset Josh was professional in his approach, very thorough with his work and also reasonable with the cost. Id recommend him to anyone and we'll definitely using him again for further work.", stars: 5 },
-            ].map((review) => (
-              <div key={review.name} className="rounded-2xl p-6 border border-gray-100 bg-gray-50">
-                <div className="flex text-amber-400 mb-3">{"★".repeat(review.stars)}</div>
-                <p className="text-gray-700 leading-relaxed mb-4 text-sm">&ldquo;{review.text}&rdquo;</p>
-                <div className="font-semibold text-gray-900 text-sm">{review.name}</div>
-                <div className="text-gray-400 text-xs">Google review</div>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">
+                What customers say
+              </h2>
+              <p className="text-gray-500 mt-2 text-base">
+                Real 5-star Google reviews from homeowners and landlords across Harrogate.
+              </p>
+            </div>
+
+            <a
+              href="https://www.google.com/search?q=Harrogate+Electrical+reviews"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-4 self-start md:self-auto rounded-2xl bg-white border border-gray-200 px-5 py-3.5 shadow-sm hover:shadow-md hover:border-gray-300 transition-all"
+            >
+              <GoogleGIcon className="w-8 h-8 shrink-0" />
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-extrabold text-gray-900 text-xl leading-none">5.0</span>
+                  <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <StarIcon key={i} className="w-4 h-4" />
+                    ))}
+                  </div>
+                </div>
+                <div className="text-xs text-gray-500 mt-1 font-medium">
+                  Google Reviews · Read on Google →
+                </div>
               </div>
+            </a>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {reviews.map((review) => (
+              <article
+                key={review.name}
+                className="rounded-2xl p-6 border border-gray-200/80 bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0"
+                        style={{ backgroundColor: review.avatarBg }}
+                        aria-hidden="true"
+                      >
+                        {review.initials}
+                      </div>
+                      <div>
+                        <div className="font-bold text-gray-900 text-sm leading-tight">
+                          {review.name}
+                        </div>
+                        <div className="text-gray-400 text-xs mt-0.5">Google review</div>
+                      </div>
+                    </div>
+                    <GoogleGIcon className="w-5 h-5 shrink-0" />
+                  </div>
+
+                  <div className="flex items-center gap-0.5 mb-3" aria-label={`${review.stars} out of 5 stars`}>
+                    {Array.from({ length: review.stars }).map((_, i) => (
+                      <StarIcon key={i} className="w-4 h-4" />
+                    ))}
+                  </div>
+
+                  <p className="text-gray-700 leading-relaxed text-sm">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-3 border-t border-gray-100 flex items-center gap-1.5 text-xs text-gray-400">
+                  <svg className="w-3.5 h-3.5 text-[#34A853]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  Posted on Google
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -288,7 +382,7 @@ export default function HomePage() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="text-gray-400 py-10 px-4" style={{ backgroundColor: "#2e3338" }}>
+      <footer className="print:hidden text-gray-400 py-10 px-4" style={{ backgroundColor: "#2e3338" }}>
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between gap-6">
           <div>
             <Image
@@ -318,7 +412,11 @@ export default function HomePage() {
               <div>Minor Works</div>
               <div>Design &amp; Installation</div>
               <div>Fault Finding</div>
-              <div>EICR Reports</div>
+              <div>
+                <Link href="/eicr-quote" className="hover:text-white transition-colors">
+                  EICR Reports
+                </Link>
+              </div>
             </div>
           </div>
         </div>
